@@ -2,12 +2,6 @@
 
 순수 HTML, CSS, JavaScript로 만든 반응형 포트폴리오입니다. 시맨틱 마크업, Grid/Flexbox, DOM 이벤트, 상태별 렌더링, 비동기 fetch를 한 프로젝트에서 연습합니다.
 
-## 시작하기
-
-1. `js/main.js`의 `GITHUB_USERNAME` 값을 본인 GitHub 아이디로 변경합니다.
-2. VS Code에서 폴더를 열고 Live Server로 `index.html`을 실행합니다.
-3. 공개 저장소가 없으면 빈 상태가, API 연결에 실패하면 오류와 재시도 버튼이 표시됩니다.
-
 ## 구성과 기능
 
 - `index.html`: Hero, About, Skills, Projects, Contact, Footer

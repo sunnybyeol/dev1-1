@@ -1,5 +1,5 @@
-const GITHUB_USERNAME = 'octocat';
-const API_URL = `https://api.github.com/users/${sunnybyeol}/repos?sort=updated&per_page=8`;
+const GITHUB_USERNAME = 'sunnybyeol'; 
+const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=8`;
 const body = document.body;
 const header = document.querySelector('.site-header');
 const menuToggle = document.querySelector('.menu-toggle');
