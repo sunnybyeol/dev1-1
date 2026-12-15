@@ -41,12 +41,14 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-label', STATE.menuOpen ? '메뉴 닫기' : '메뉴 열기');
   navLinks.classList.toggle('is-open');
 });
-document.querySelectorAll('.nav-links a').forEach((link) => link.addEventListener('click', () => {
+navLinks.addEventListener('click', (event) => {
+  const clickedLink = event.target instanceof Element ? event.target.closest('a') : null;
+  if (!clickedLink || !navLinks.contains(clickedLink)) return;
   STATE.menuOpen = false;
   navLinks.classList.remove('is-open');
   menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.setAttribute('aria-label', '메뉴 열기');
-}));
+});
 document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
   const target = document.querySelector(link.getAttribute('href'));
   if (target) { event.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
