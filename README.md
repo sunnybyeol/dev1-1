@@ -27,10 +27,6 @@ GitHub Pages는 저장소의 `main` 브랜치에서 배포합니다.
 - GitHub Pages 배포 후 URL: [https://sunnybyeol.github.io/dev1-1/](https://sunnybyeol.github.io/dev1-1/)
 - 배포 설정: [GitHub Pages 설정](https://github.com/sunnybyeol/dev1-1/settings/pages)
 
-## 제출 전 개인화
-
-이름과 소개, 연락처를 본인 정보로 수정하고 GitHub 아이디를 설정하세요. README에는 저장소 URL, 배포 URL, 데스크톱·모바일·다크 모드 스크린샷을 추가합니다.
-
 ## 코드 설계 설명
 
 ### HTML 시맨틱 태그를 선택한 기준
