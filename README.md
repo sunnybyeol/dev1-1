@@ -24,7 +24,7 @@ HTML5 · CSS3 · Vanilla JavaScript · GitHub REST API
 GitHub Pages는 저장소의 `main` 브랜치에서 배포합니다.
 
 - 본인 저장소 URL: [https://github.com/sunnybyeol/dev1-1](https://github.com/sunnybyeol/dev1-1)
-- GitHub Pages 배포 후 URL: [https://sunnybyeol.github.io/dev1-1/](https://sunnybyeol.github.io/dev1-1/)
+- GitHub Pages 배포 후 URL: [https://sunnybyeol.github.io/dev1-1/](https://sunnybyeol.github.io/dev1-1/){: target="_blank"}
 - 배포 설정: [GitHub Pages 설정](https://github.com/sunnybyeol/dev1-1/settings/pages)
 
 ## 제출 전 개인화
