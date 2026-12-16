@@ -6,13 +6,13 @@
 
 - `index.html`: Hero, About, Skills, Projects, Contact, Footer
 - `css/style.css`: CSS 변수, 다크 테마, 768px/1024px 반응형 레이아웃
-- `js/main.js`: 모바일 메뉴, 다크 모드, 스크롤 UI, 폼 검증, GitHub API
+- `js/main.js`: 모바일 메뉴, 시스템/수동 다크 모드, Hero 타이핑, 언어별 프로젝트 필터, Formspree 전송과 폼 검증, 스크롤 UI
 - `images/profile_d_svg.svg`: About 영역에서 사용하는 프로필 일러스트
-- 테마는 `portfolio-theme` 로컬스토리지 키에 저장합니다.
+- 시스템 설정은 `prefers-color-scheme`으로 읽고, 직접 선택한 테마는 `portfolio-theme` 로컬스토리지 값으로 저장해 다음 방문에도 우선 적용합니다.
 - GitHub 저장소는 비포크·비보관 항목 중 최근 갱신 순 6개를 표시합니다. `filter()`로 대상 저장소를 고르고 `map()`으로 카드 마크업을 만듭니다.
 - 상단 내비게이션 변화 기준은 60px, 맨 위 버튼 기준은 300px입니다.
 - 스크롤 애니메이션은 Intersection Observer `threshold: 0.2`를 사용합니다.
-- 폼은 입력을 검증하는 데모이며 실제 이메일은 보내지 않습니다.
+- 연락 폼은 필수 항목과 이메일 형식을 검사한 뒤 Formspree로 실제 이메일을 전송합니다. `index.html`의 Formspree endpoint를 설정해야 전송됩니다.
 - `prefers-reduced-motion` 설정을 존중합니다.
 
 ## 기술
@@ -44,12 +44,14 @@ GitHub Pages는 저장소의 `main` 브랜치에서 배포합니다.
 - 모바일 우선은 작은 화면에서 먼저 필요한 콘텐츠와 조작을 정하고, 넓은 화면 전용 스타일을 나중에 더해 초기 CSS 범위를 줄이는 설계 원칙입니다. 이 저장소의 CSS는 공통 스타일 뒤에 `max-width` 미디어쿼리로 태블릿·모바일 배치를 조정합니다. 단일 CSS 파일을 모두 내려받으므로 실제 다운로드 바이트가 줄지는 않지만, 작은 화면에서 단일 열과 접힌 메뉴를 적용해 재배치와 페인트 부담을 줄이고 핵심 콘텐츠를 우선 보여줍니다. `prefers-reduced-motion`을 선택한 사용자에게는 애니메이션도 최소화합니다.
 ### 이벤트 → 상태 → 화면 갱신
 
-`js/main.js`의 `STATE`는 테마, 모바일 메뉴 열림 여부, GitHub 요청 상태와 저장소 목록, 폼 유효성을 한곳에 기록합니다.
+`js/main.js`의 `STATE`는 테마, 모바일 메뉴 열림 여부, GitHub 요청 상태와 저장소 목록, 선택한 프로젝트 언어, 폼 유효성 및 전송 상태를 한곳에 기록합니다.
 
 1. 다크 모드 버튼 이벤트가 `STATE.theme`을 바꾸고 `body.dataset.theme`과 버튼 문구를 갱신한 뒤 `portfolio-theme`에 저장합니다. 다음 로드에서 저장된 테마를 복원합니다.
 2. 저장소 요청이 `STATE.projectStatus`를 `loading`, `success`, `empty`, `error`로 바꿉니다. `renderProjects()`는 비포크·비보관 저장소를 골라 카드 HTML로 변환하고, 실패 시 재시도 UI를 그립니다.
 3. 폼 제출 이벤트는 입력값을 검증해 `STATE.formValid`와 필드별 오류 문구를 갱신합니다. 입력 이벤트가 발생하면 해당 필드 오류를 지우고 다음 검증을 받습니다.
 4. 메뉴 버튼 이벤트는 `STATE.menuOpen`과 `aria-expanded`, 메뉴의 클래스를 함께 갱신합니다.
+5. Hero 타이핑은 `prefers-reduced-motion`을 먼저 확인하고, 프로젝트 언어 버튼은 `STATE.projectFilter`를 바꿔 목록을 다시 렌더링합니다.
+6. 연락 폼은 검증 결과와 Formspree 전송 상태를 `STATE.formStatus`에 기록합니다.
 
 ### 이벤트 리스너와 파일 역할
 
@@ -63,6 +65,25 @@ GitHub Pages는 저장소의 `main` 브랜치에서 배포합니다.
 ### GitHub API 상태 처리
 
 요청을 시작하면 로딩 문구를 표시합니다. HTTP 응답이 성공이면 저장소 배열을 받아 카드로 바꾸고, 표시할 공개 저장소가 없으면 빈 상태를 표시합니다. HTTP 오류나 네트워크 예외는 `catch`에서 오류 문구와 다시 시도 버튼으로 안내합니다. 공개 API의 요청 제한에 걸려도 동일한 오류 경로로 처리됩니다.
+
+
+## 보너스 과제
+
+### 1. 언어별 GitHub 프로젝트 필터
+
+`index.html`의 Projects 섹션에 `#project-filters` 버튼 영역을 추가했습니다. `js/main.js`는 GitHub 응답에서 언어별 버튼을 만들고, 클릭 이벤트 위임으로 선택 언어를 `STATE.projectFilter`에 저장합니다. `filter()`가 포크·보관 저장소와 선택한 언어를 걸러내며, 현재 언어의 개수와 카드를 함께 갱신합니다. 언어가 지정되지 않은 저장소는 `기타`로 모읍니다.
+
+### 2. Hero 타이핑 효과
+
+Hero 제목의 전체 문구는 HTML에 기본값으로 남겨 JavaScript가 실행되지 않아도 읽을 수 있게 했습니다. `js/main.js`가 `#hero-typing`에 한 글자씩 표시하고, CSS의 커서 애니메이션을 더합니다. 시스템에서 `prefers-reduced-motion: reduce`를 선택한 경우에는 타이핑 애니메이션 없이 문구를 바로 보여줍니다.
+
+### 3. Formspree 실제 이메일 전송
+
+연락 폼은 입력값을 검사한 뒤 `fetch()`와 `FormData`로 Formspree에 제출합니다. 전송 중 버튼을 비활성화하고 성공·실패 메시지를 표시합니다. 실제 사용 전에 Formspree에서 새 폼을 만든 다음 발급된 주소의 ID를 `index.html`의 `action="https://formspree.io/f/YOUR_FORM_ID"`에서 `YOUR_FORM_ID` 자리에 넣어야 합니다. 현재 placeholder 상태에서는 안내 문구를 보여주며 입력 내용을 외부로 보내지 않습니다.
+
+### 4. 시스템 다크 모드 감지
+
+`js/main.js`는 `window.matchMedia('(prefers-color-scheme: dark)')`로 첫 방문의 시스템 색상 설정을 읽고, 시스템 설정이 바뀌면 테마도 갱신합니다. 사용자가 테마 버튼을 누르면 선택값을 `portfolio-theme`에 저장해 시스템 설정 대신 그 선택을 유지합니다. 저장된 선택을 지우면 시스템 설정을 다시 따릅니다.
 
 ### 화면
 - `메인화면`
