@@ -67,3 +67,26 @@ GitHub Pages는 저장소의 `main` 브랜치에서 배포합니다.
 ### GitHub API 상태 처리
 
 요청을 시작하면 로딩 문구를 표시합니다. HTTP 응답이 성공이면 저장소 배열을 받아 카드로 바꾸고, 표시할 공개 저장소가 없으면 빈 상태를 표시합니다. HTTP 오류나 네트워크 예외는 `catch`에서 오류 문구와 다시 시도 버튼으로 안내합니다. 공개 API의 요청 제한에 걸려도 동일한 오류 경로로 처리됩니다.
+
+### 화면
+- `메인화면`
+<img width="2560" height="1463" alt="main" src="images/main.png" />
+
+- `메인화면 다크`
+<img width="2560" height="1448" alt="main_dark" src="images/main_dark.png" />
+
+- `메인화면 모바일`
+<img width="550" height="1218" alt="main_m" src="images/main_m.png" />
+
+- `메인화면 모바일 다크`
+<img width="526" height="1212" alt="main_dark_m" src="images/main_dark_m.png" />
+
+- `메일 공백일 경우 메시지 출력`
+<img width="2560" height="1347" alt="mail_blank" src="images/mail_blank.png" />
+
+- `메일 형식 오류 메시지 출력`
+<img width="2560" height="1341" alt="mail_error" src="images/mail_error.png" />
+
+- `메일 전송 메시지 출력`
+<img width="2560" height="1346" alt="mail_message" src="images/mail_message.png" />
+
