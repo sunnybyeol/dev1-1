@@ -37,7 +37,7 @@ renderThemeControl();
 // Bonus 2: HTML keeps the full title as a no-JS fallback; reduced-motion skips the typing animation.
 const heroTyping = document.querySelector('#hero-typing');
 const fullHeroText = '쓸모 있는 웹으로.';
-const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)'); //prefers-reduced-motion: reduce 모션 최소화
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)'); //prefers-reduced-motion: reduce 모션 최소화(타이핑효과 없음)
 if (heroTyping && !reduceMotionQuery.matches) {
   heroTyping.textContent = '';
   heroTyping.classList.add('is-typing');
