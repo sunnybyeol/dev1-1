@@ -101,6 +101,9 @@ Hero 제목의 전체 문구는 HTML에 기본값으로 남겨 JavaScript가 실
 - `메인화면 타이핑효과(보너스 미션)`
 <img width="2560" height="1346" alt="main_ti" src="images/main_ti.png" />
 
+- `git 불러오는중`
+<img width="2560" height="1346" alt="main_loading" src="images/main_loading.png" />
+
 - `메일 공백일 경우 메시지 출력`
 <img width="2560" height="1347" alt="mail_blank" src="images/mail_blank.png" />
 
