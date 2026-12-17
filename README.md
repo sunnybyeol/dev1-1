@@ -115,3 +115,6 @@ Hero 제목의 전체 문구는 HTML에 기본값으로 남겨 JavaScript가 실
 
 - `메일 전송 완료 메시지 출력(보너스 미션)`
 <img width="2560" height="1346" alt="mail_message" src="images/mail_send.png" />
+
+- `메일 전송 확인(보너스 미션)`
+<img width="2560" height="1346" alt="mail_message" src="images/mail_chk.png" />
