@@ -79,7 +79,7 @@ Hero 제목의 전체 문구는 HTML에 기본값으로 남겨 JavaScript가 실
 
 ### 3. Formspree 실제 이메일 전송
 
-연락 폼은 입력값을 검사한 뒤 `fetch()`와 `FormData`로 Formspree에 제출합니다. 전송 중 버튼을 비활성화하고 성공·실패 메시지를 표시합니다. 실제 사용 전에 Formspree에서 새 폼을 만든 다음 발급된 주소의 ID를 `index.html`의 `action="https://formspree.io/f/xyejpebp"`에서 `YOUR_FORM_ID` 자리에 넣어야 합니다.(현재 메일발송) 현재 placeholder 상태에서는 안내 문구를 보여주며 입력 내용을 외부로 보내지 않습니다.
+연락 폼은 입력값을 검사한 뒤 `fetch()`와 `FormData`로 Formspree에 제출합니다. 전송 중 버튼을 비활성화하고 성공·실패 메시지를 표시합니다. 실제 사용 전에 Formspree에서 새 폼을 만든 다음 발급된 주소의 ID를 `index.html`의 `action="https://formspree.io/f/xyejpebp"`로 연결됩니다. 빈칸일때는 보너스 미션 젼 공백으로 보내지지 않습니다.(현재 메일발송) 현재 placeholder 상태에서는 안내 문구를 보여주며 입력 내용을 외부로 보내지 않습니다.
 
 ### 4. 시스템 다크 모드 감지
 
@@ -114,5 +114,4 @@ Hero 제목의 전체 문구는 HTML에 기본값으로 남겨 JavaScript가 실
 <img width="2560" height="1346" alt="mail_message" src="images/mail_message.png" />
 
 - `메일 전송 완료 메시지 출력(보너스 미션)`
-<img width="2560" height="1346" alt="mail_send" src="images/mail_send.png" />
-
+<img width="2560" height="1346" alt="mail_message" src="images/mail_send.png" />
