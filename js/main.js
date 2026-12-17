@@ -12,7 +12,7 @@ const backToTop = document.querySelector('.back-to-top');
 const contactForm = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
 const contactSubmit = contactForm.querySelector('[type=submit]');
-const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');미디어 쿼리로 시스템 설정을 감지
 const savedTheme = localStorage.getItem('portfolio-theme');
 
 // 한 화면에서 공유되는 상태를 모아, 각 이벤트가 무엇을 바꾸는지 쉽게 추적합니다.
